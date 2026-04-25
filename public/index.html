@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pay via UPI QR</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <div class="container">
+    <header>
+      <div class="logo">⬡</div>
+      <h1>Pay via UPI</h1>
+    </header>
+
+    <!-- ── Step 1: Amount input ─────────────────────────────────────── -->
+    <section id="form-section" class="card">
+      <div class="field">
+        <label for="amount">Amount (₹)</label>
+        <div class="input-prefix-wrap">
+          <span class="prefix">₹</span>
+          <input
+            id="amount"
+            type="number"
+            placeholder="0.00"
+            min="1"
+            max="500000"
+            step="0.01"
+            inputmode="decimal"
+            autofocus
+          />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="description">Description <span class="optional">(optional)</span></label>
+        <input
+          id="description"
+          type="text"
+          placeholder="e.g. Order #1234"
+          maxlength="255"
+        />
+      </div>
+
+      <button id="generate-btn" class="btn-primary">
+        Generate QR Code
+      </button>
+
+      <div id="form-error" class="alert alert-error hidden"></div>
+    </section>
+
+    <!-- ── Step 2: QR display ───────────────────────────────────────── -->
+    <section id="qr-section" class="card hidden">
+      <div class="qr-meta">
+        <div class="qr-amount" id="qr-amount"></div>
+        <div id="timer" class="timer"></div>
+      </div>
+
+      <div class="qr-frame" id="qr-frame">
+        <img id="qr-image" alt="UPI QR Code" />
+        <!-- Overlay shown on expiry or cancellation -->
+        <div id="qr-overlay" class="qr-overlay hidden">
+          <span id="overlay-icon"></span>
+          <span id="overlay-text"></span>
+        </div>
+      </div>
+
+      <p class="hint">Scan with GPay, PhonePe, Paytm or any UPI app</p>
+
+      <div class="qr-actions">
+        <button id="cancel-btn" class="btn-danger">Cancel Payment</button>
+      </div>
+
+      <div id="qr-error" class="alert alert-error hidden"></div>
+    </section>
+
+    <!-- ── Step 3: Result ───────────────────────────────────────────── -->
+    <section id="result-section" class="card hidden">
+      <div id="result-icon" class="result-icon"></div>
+      <h2 id="result-title" class="result-title"></h2>
+      <p  id="result-message" class="result-message"></p>
+
+      <dl id="payment-details" class="payment-details hidden"></dl>
+
+      <button id="new-payment-btn" class="btn-primary">
+        New Payment
+      </button>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
